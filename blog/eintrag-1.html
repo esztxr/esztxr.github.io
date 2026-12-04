@@ -46,6 +46,11 @@
     .entry-img img { width: 100%; display: block; border-radius:12px; border: 1px solid #4a3924; }
     .entry-img figcaption { font-size: 0.78rem; color: #8a7a5c; margin-top: 0.5rem; letter-spacing: 0.04em; }
 
+    /* Navigation between entries */
+    .entry-nav { max-width: 720px; margin: 0 auto; padding: 2rem 8vw 4rem; display: flex; justify-content: space-between; border-top: 1px solid #2e2417; }
+    .entry-nav a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #cbb896; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .entry-nav a:hover { color: #f5b45c; }
+
     footer { padding: 2rem 8vw; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2a2013; }
     .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #cbb896; }
     .footer-copy { font-size: 0.78rem; color: #8a7a5c; }
@@ -58,6 +63,7 @@
       .entry-header { padding: 60px 6vw 28px; }
       .entry-body { padding: 0 6vw 4.5rem; }
       .entry-divider { margin: 1.8rem 6vw; }
+      .entry-nav { padding: 1.8rem 6vw 3rem; }
       footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 1.8rem 6vw; }
     }
   </style>
@@ -104,6 +110,11 @@
 
     <p>so glad you found this little corner. stay a while. 🖤</p>
 
+  </div>
+
+  <div class="entry-nav">
+    <span></span>
+    <a href="eintrag-2.html">Next entry →</a>
   </div>
 
   <footer>
