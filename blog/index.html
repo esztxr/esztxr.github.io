@@ -52,6 +52,7 @@
     .entry-date { font-size: 0.75rem; color: #f0b25a; letter-spacing: 0.08em; }
     .entry-cat { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 1px solid #6f5230; border-radius:999px; color: #ecd4ac; }
     .entry-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.7rem; color: #f8ecd6; margin-bottom: 0.5rem; line-height: 1.15; }
+    .entry-title em { font-style: italic; color: #f5b45c; }
     .entry-excerpt { font-size: 0.9rem; color: #cbb896; line-height: 1.65; }
     .entry-read { font-size: 0.72rem; color: #f5b45c; margin-top: 0.9rem; display: block; letter-spacing: 0.08em; font-weight: 700; text-transform: uppercase; }
 
@@ -95,25 +96,8 @@
       <button class="filter-btn" onclick="filterBlog('thoughts', this)">Thoughts</button>
     </div>
 
-    <a class="blog-entry" href="eintrag-2.html" data-cat="thoughts">
-      <div class="entry-meta">
-        <span class="entry-date">December 4, 2026</span>
-        <span class="entry-cat">Thoughts</span>
-      </div>
-      <div class="entry-title">The post I didn't want to write</div>
-      <div class="entry-excerpt">get cozy. things are about to get a little dark.</div>
-      <span class="entry-read">Read more →</span>
-    </a>
-
-    <a class="blog-entry" href="eintrag-1.html" data-cat="devlog">
-      <div class="entry-meta">
-        <span class="entry-date">August 10, 2026</span>
-        <span class="entry-cat">Devlog</span>
-      </div>
-      <div class="entry-title">I'm building a horror game. And honestly? It terrifies me.</div>
-      <div class="entry-excerpt">How a scaredy-cat who can't play horror games ended up making one.</div>
-      <span class="entry-read">Read more →</span>
-    </a>
+    <!-- Die Einträge kommen automatisch aus posts.js -->
+    <div id="blog-entries"></div>
 
   </div>
 
@@ -122,7 +106,22 @@
     <span class="footer-copy">© 2026 — All rights reserved</span>
   </footer>
 
+  <script src="posts.js"></script>
   <script>
+    (function () {
+      var box = document.getElementById('blog-entries');
+      if (!box || typeof BLOG_POSTS === 'undefined') return;
+      BLOG_POSTS.forEach(function (p) {
+        box.insertAdjacentHTML('beforeend',
+          '<a class="blog-entry" href="' + p.file + '" data-cat="' + p.cat.toLowerCase() + '">' +
+            '<div class="entry-meta"><span class="entry-date">' + p.date + '</span><span class="entry-cat">' + p.cat + '</span></div>' +
+            '<div class="entry-title">' + p.title + '</div>' +
+            '<div class="entry-excerpt">' + p.excerpt + '</div>' +
+            '<span class="entry-read">Read more →</span>' +
+          '</a>');
+      });
+    })();
+
     function filterBlog(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');

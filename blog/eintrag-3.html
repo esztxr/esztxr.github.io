@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How Shell Market actually started — Eszter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Quicksand', sans-serif; background: #0b0805; color: #f0e2cb; overflow-x: clip; }
+    @keyframes flicker {
+      0%, 100% { opacity: .85; }
+      45% { opacity: 1; }
+      55% { opacity: .72; }
+      70% { opacity: .95; }
+    }
+
+    nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 16px 8vw; background: rgba(11,8,5,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #2e2417; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; color: #f6e6cc; text-decoration: none; letter-spacing: .5px; }
+    .nav-back { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px; color: #d8c4a2; text-decoration: none; letter-spacing: .3px; }
+    .nav-back:hover { color: #f5b45c; }
+
+    .entry-header { position: relative; padding: 84px 8vw 36px; max-width: 820px; margin: 0 auto; }
+    .entry-header .glow { position: absolute; top: -100px; left: -60px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(240,178,90,.14), rgba(240,178,90,0) 65%); animation: flicker 6s infinite ease-in-out; pointer-events: none; }
+    .entry-meta { position: relative; display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
+    .entry-date { font-size: 0.78rem; color: #f0b25a; letter-spacing: 0.08em; }
+    .entry-cat { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.6rem; border: 1px solid #6f5230; border-radius:999px; color: #ecd4ac; }
+    .entry-title { position: relative; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2.1rem, 5vw, 3.4rem); color: #f8ecd6; line-height: 1.08; margin-bottom: 1rem; }
+    .entry-title em { font-style: italic; color: #f5b45c; }
+    .entry-intro { position: relative; font-size: 1.05rem; color: #cbb896; line-height: 1.7; }
+
+    .entry-divider { max-width: 820px; margin: 2.2rem auto; border: none; border-top: 1px solid #2e2417; }
+
+    .entry-body { max-width: 720px; margin: 0 auto; padding: 0 8vw 7rem; }
+    .entry-body p { font-size: 1rem; color: #cbb896; line-height: 1.85; margin-bottom: 1.25rem; }
+    .entry-body p strong { color: #f0e2cb; font-weight: 600; }
+    .entry-body p em { font-style: italic; color: #f0e2cb; }
+    .entry-body a { color: #f5b45c; text-decoration: none; border-bottom: 1px solid rgba(245,180,92,0.4); }
+    .entry-body a:hover { color: #f8ecd6; }
+    .entry-body h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.9rem; color: #f8ecd6; margin: 2.6rem 0 1rem; }
+    .entry-body h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 1.4rem; color: #f5b45c; margin: 2rem 0 0.5rem; }
+    .entry-note { border-left: 2px solid #6f5230; padding-left: 1rem; }
+
+    .entry-img { width: 100%; margin: 2rem 0; }
+    .entry-img img { width: 100%; display: block; border-radius:12px; border: 1px solid #4a3924; }
+    .entry-img figcaption { font-size: 0.78rem; color: #8a7a5c; margin-top: 0.5rem; letter-spacing: 0.04em; }
+
+    /* Navigation between entries */
+    .entry-nav { max-width: 720px; margin: 0 auto; padding: 2rem 8vw 4rem; display: flex; justify-content: space-between; border-top: 1px solid #2e2417; }
+    .entry-nav a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #cbb896; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .entry-nav a:hover { color: #f5b45c; }
+
+    footer { padding: 2rem 8vw; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2a2013; }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #cbb896; }
+    .footer-copy { font-size: 0.78rem; color: #8a7a5c; }
+    /* --- Kleinere Bildschirme: Handy und Tablet --- */
+    @media (max-width: 700px) {
+      nav { padding: 14px 6vw; }
+      .entry-header { padding: 60px 6vw 28px; }
+      .entry-body { padding: 0 6vw 4.5rem; }
+      .entry-divider { margin: 1.8rem 6vw; }
+      .entry-nav { padding: 1.8rem 6vw 3rem; }
+      footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 1.8rem 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="../index.html">Eszter</a>
+    <a class="nav-back" href="index.html">← All entries</a>
+  </nav>
+
+  <div class="entry-header">
+    <div class="glow"></div>
+    <div class="entry-meta">
+      <span class="entry-date">September 14, 2026</span>
+      <span class="entry-cat">Behind the Scenes</span>
+    </div>
+    <h1 class="entry-title">How Shell Market <em>actually</em> started</h1>
+    <p class="entry-intro">About a yes that started everything, and what happened when real life kicked in.</p>
+  </div>
+
+  <hr class="entry-divider"/>
+
+  <div class="entry-body">
+
+    <p>After finishing my Game Creation degree I had about a hundred ideas in my head and no idea which one to actually do. That's kind of a terrible place to be. You really want to make something, but every idea feels possible and somehow overwhelming at the same time.</p>
+
+    <p>What helped was having someone to build with. In my last semester I made a game with a friend from my class. It went really well and somewhere in the back of my mind I had already started wondering if we could do it again. So I asked him. And he said yes immediately.</p>
+
+    <p>That yes is kind of where Shell Market begins.</p>
+
+    <p class="entry-note"><em>(little note from future me: we've since decided that I'll continue Shell Market on my own for now. but this is how it all started 🖤)</em></p>
+
+    <h2>The idea</h2>
+
+    <p>I told him a few concepts I had been sitting on and when I got to the cozy horror idea his reaction was immediately positive. Which was exciting because that one was the idea I was most nervous to say out loud. Cozy and horror sounds like it doesn't really fit together. But that's exactly what I love about it.</p>
+
+    <p>So I went deep into research. Videos, articles, design deep dives, basically trying to understand what actually makes a horror game work, because I realized I had a lot of opinions about horror as a viewer but almost no experience building it. I put everything I learned together, shaped the Shell Market concept around it, and then checked in with him to see if he was still on board with where it was going.</p>
+
+    <p>He was. So we kept going.</p>
+
+    <h2>Things I learned that really surprised me</h2>
+
+    <h3>fun fact 01</h3>
+    <p>The people who made Amnesia said that jumpscares actually made their game less scary. They had loads of them in one section, and when they cut it down to almost none, the whole thing became way more terrifying. That kind of blew my mind.</p>
+
+    <h3>fun fact 02</h3>
+    <p>What scares people about darkness is the uncertainty. Not knowing what could be hiding in it. That completely changed how I think about Shell Market's atmosphere.</p>
+
+    <h3>fun fact 03</h3>
+    <p>The Amnesia sanity meter was almost entirely cosmetic. It made weird sounds and distorted your vision, but it could barely hurt you. Players were terrified of it anyway because they believed it mattered.</p>
+
+    <h3>fun fact 04</h3>
+    <p>Horror games are built around something called a tension curve. You build up fear, release it at a peak moment, then let the player breathe before building it up again. One designer compared it to the queue for a rollercoaster, where the waiting is a big part of the fun.</p>
+
+    <h2>Doing it for real</h2>
+
+    <p>University taught me a lot. I learned what goes into making a game, how the process roughly works and what I need to think about along the way. I'm really grateful for that.</p>
+
+    <p>But actually doing it yourself is a whole different world. Suddenly I wasn't making a game for a class anymore. I was making something I want to sell one day. And that comes with a lot of stuff I didn't expect. Honestly, it's way more complicated than I thought.</p>
+
+    <p>One of my teachers sat down with me at some point and explained the practical side. That I need to register a Gewerbe if I want to sell a game, and that I can bring someone on as a freelancer if I work with someone else. I was really glad I heard that before having to figure it all out on my own.</p>
+
+    <p>Then came contracts. Writing a contract with a friend felt weird at first, like I was saying I don't trust him. But I've come to see it as something that keeps things clear for both sides, so nobody has to worry later.</p>
+
+    <p>I thought that would be the most uncomfortable bureaucratic thing I'd have to deal with. (I was wrong about that :( )</p>
+
+    <p>But once the paperwork was sorted for the moment, I finally sat down and started on the first map sketches and character ideas, thinking about how I actually want this world to look and feel. I'll tell you all about that next time.</p>
+
+    <p>Thanks for reading this far. 🖤</p>
+
+    <p>so glad you found this little corner. stay a while. 🖤</p>
+
+  </div>
+
+  <div class="entry-nav">
+    <a href="eintrag-1.html">← Previous entry</a>
+    <a href="eintrag-4.html">Next entry →</a>
+  </div>
+
+  <footer>
+    <span class="footer-name">Eszter</span>
+    <span class="footer-copy">© 2026 — All rights reserved</span>
+  </footer>
+</body>
+</html>

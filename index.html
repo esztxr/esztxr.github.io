@@ -307,33 +307,41 @@
       <a href="blog/index.html" style="font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 14px; color: #f5b45c; text-decoration: none;">View All Posts →</a>
     </div>
 
-    <div class="blog-grid" style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: stretch; max-width: 1100px;">
+    <div class="blog-grid" id="home-blog" style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start; max-width: 1100px;"></div>
 
-      <!-- Neuester Eintrag: groß links -->
-      <a href="blog/eintrag-2.html" style="display: flex; flex-direction: column; text-decoration: none; border: 1px solid #4a3924; border-radius:12px; overflow: hidden; background: linear-gradient(180deg, #1d160e, #130d07); box-shadow: 0 18px 44px -28px rgba(0,0,0,.8);">
-        <div style="padding: 30px 32px 34px;">
-          <div style="display: flex; align-items: center; gap: 12px; font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1px; color: #f0b25a;">
-            <span>December 4, 2026</span><span style="color: #6f5230;">/</span><span style="color: #ecd4ac;">Thoughts</span>
-          </div>
-          <div class="blog-feature-title" style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.08; color: #f8ecd6; margin-top: 16px;">The post I <span style="font-style: italic; color: #f5b45c;">didn't</span> want to write</div>
-          <p style="font-size: 16px; line-height: 1.6; color: #cbb896; margin: 14px 0 0;">get cozy. things are about to get a little dark.</p>
-          <div style="margin-top: 22px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13px; color: #f5b45c;">Read More →</div>
-        </div>
-      </a>
+    <!-- Die Karten kommen automatisch aus blog/posts.js: neuester Post groß links, die drei davor schmal rechts untereinander. -->
+    <script src="blog/posts.js"></script>
+    <script>
+      (function () {
+        var box = document.getElementById('home-blog');
+        if (!box || typeof BLOG_POSTS === 'undefined') return;
+        var gold = '<em style="font-style: italic; color: #f5b45c;">';
+        var cardStyle = 'display: flex; flex-direction: column; text-decoration: none; border: 1px solid #4a3924; border-radius:12px; overflow: hidden; background: linear-gradient(180deg, #1d160e, #130d07); box-shadow: 0 18px 44px -28px rgba(0,0,0,.8);';
+        function meta(p) {
+          return '<div style="display: flex; align-items: center; gap: 12px; font-family: \'Quicksand\', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1px; color: #f0b25a;">' +
+            '<span>' + p.date + '</span><span style="color: #6f5230;">/</span><span style="color: #ecd4ac;">' + p.cat + '</span></div>';
+        }
+        function title(p) { return p.title.split('<em>').join(gold); }
 
-      <!-- Älterer Eintrag: kleiner rechts -->
-      <a href="blog/eintrag-1.html" style="display: flex; flex-direction: column; text-decoration: none; border: 1px solid #4a3924; border-radius:12px; overflow: hidden; background: linear-gradient(180deg, #1d160e, #130d07); box-shadow: 0 18px 44px -28px rgba(0,0,0,.8);">
-        <div style="padding: 24px 24px 26px;">
-          <div style="display: flex; align-items: center; gap: 12px; font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1px; color: #f0b25a;">
-            <span>August 10, 2026</span><span style="color: #6f5230;">/</span><span style="color: #ecd4ac;">Devlog</span>
-          </div>
-          <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.15; color: #f8ecd6; margin-top: 12px;">I'm building a horror game. And honestly? It terrifies me.</div>
-          <p style="font-size: 15px; line-height: 1.6; color: #cbb896; margin: 12px 0 0;">How a scaredy-cat who can't play horror games ended up making one.</p>
-          <div style="margin-top: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13px; color: #f5b45c;">Read More →</div>
-        </div>
-      </a>
+        var p = BLOG_POSTS[0];
+        if (p) box.insertAdjacentHTML('beforeend',
+          '<a href="blog/' + p.file + '" style="' + cardStyle + '">' +
+            '<div style="padding: 30px 32px 34px;">' + meta(p) +
+              '<div class="blog-feature-title" style="font-family: \'Cormorant Garamond\', serif; font-weight: 600; font-size: 40px; line-height: 1.08; color: #f8ecd6; margin-top: 16px;">' + title(p) + '</div>' +
+              '<p style="font-size: 16px; line-height: 1.6; color: #cbb896; margin: 14px 0 0;">' + p.excerpt + '</p>' +
+              '<div style="margin-top: 22px; font-family: \'Quicksand\', sans-serif; font-weight: 700; font-size: 13px; color: #f5b45c;">Read More →</div>' +
+            '</div></a>');
 
-    </div>
+        var side = BLOG_POSTS.slice(1, 4).map(function (p) {
+          return '<a href="blog/' + p.file + '" style="' + cardStyle + ' flex: 1;">' +
+            '<div style="padding: 18px 20px 20px;">' + meta(p) +
+              '<div style="font-family: \'Cormorant Garamond\', serif; font-weight: 600; font-size: 21px; line-height: 1.15; color: #f8ecd6; margin-top: 8px;">' + title(p) + '</div>' +
+              '<div style="margin-top: 10px; font-family: \'Quicksand\', sans-serif; font-weight: 700; font-size: 12px; color: #f5b45c;">Read More →</div>' +
+            '</div></a>';
+        }).join('');
+        if (side) box.insertAdjacentHTML('beforeend', '<div style="display: flex; flex-direction: column; gap: 14px;">' + side + '</div>');
+      })();
+    </script>
   </section>
 
   <!-- ===== CONTACT ===== -->
